@@ -23,7 +23,7 @@ jobs:
           S: ${{ secrets.FTP_SERVER }}
         run: |
           if [ -z "$S" ]; then
-            echo "::warning::Секрет FTP_SERVER не задан, выгрузка пропущена (см. docs/GIT.md)"
+            echo "::warning::Секрет FTP_SERVER не задан, выгрузка пропущена (см. docs/DEPLOY.md)"
             echo "ok=no" >> "$GITHUB_OUTPUT"
           else
             echo "ok=yes" >> "$GITHUB_OUTPUT"
