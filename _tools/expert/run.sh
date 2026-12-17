@@ -1,0 +1,2 @@
+# Экспертиза и консалтинг — фрейм 1866:21953. Данные: figma_export.js → texts_raw.json + plate.png
+cd "$(dirname "$0")/.." && OUT=../ TEXTS=$W/texts_raw.json PLATE=$W/plate.png SECTIONS=expert/s.json COLS=expert/cols.json IMG=expert OUTJSON=$W/sections.json OUTTEXTS=$W/texts.json SLACK=1.0 LH_ROUND=1 python3 gen3.py && EXTRA_CSS=assets/css/expert.css python3 build_event.py $W/sections.json expert/s.json ../expert.html "Экспертиза и консалтинг" && python3 add_home_link.py ../expert.html 1796 50 74 74

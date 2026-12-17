@@ -1,0 +1,2 @@
+# FIRST — фрейм 1866:21232 («FIRST»). Данные: figma_export.js → texts_raw.json + plate.png
+cd "$(dirname "$0")/.." && OUT=../ TEXTS=$W/texts_raw.json PLATE=$W/plate.png SECTIONS=first/s.json COLS=first/cols.json IMG=first OUTJSON=$W/sections.json OUTTEXTS=$W/texts.json SLACK=1.0 python3 gen3.py && EXTRA_CSS=assets/css/first.css python3 build_event.py $W/sections.json first/s.json ../first.html "1Й независимый региональный фестиваль рекламы" && python3 add_home_link.py ../first.html 1796 50 74 74

@@ -1,0 +1,8 @@
+/* Экспертиза и консалтинг: правки поверх сгенерированной вёрстки */
+@media screen and (max-width: 900px) {
+  /* фон как в макете: от синего к чёрному */
+  .s#details { background: linear-gradient(#271db6, #0b0836 70%, #000) !important; }
+}
+/* отступ пунктов списка как в макете */
+.t .li { padding-left: 1.5em; }
+.t .li::before { left: .55em; }

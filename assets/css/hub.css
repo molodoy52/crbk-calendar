@@ -1,0 +1,180 @@
+/* =========================================================
+   Главная ЦРБК
+   Десктоп: фон раздела = картинка из макета без текста,
+   тексты — живой HTML в координатах макета (1u = 1px макета).
+   Телефон: разделы перестраиваются в колонку.
+   index.html генерируется скриптом — см. README.
+   ========================================================= */
+:root {
+  --f-cofo: "CoFo Sans", "Golos Text", Arial, sans-serif;
+  --f-peshka: "CoFo Peshka", "Oswald", "Arial Narrow", sans-serif;
+  --f-inter: "Inter", Arial, sans-serif;
+  --f-sf: "SF Pro Display", "Inter", Arial, sans-serif;
+  --f-basis: "Basis Grotesque Pro", "Golos Text", Arial, sans-serif;
+  --f-aero: "Aeroport", "Golos Text", Arial, sans-serif;
+  --f-loosw: "Loos Wide", "Unbounded", Arial, sans-serif;
+  --f-loos: "Loos Normal", "Golos Text", Arial, sans-serif;
+  --f-loosx: "Loos Extended", "Loos Wide", Arial, sans-serif;
+  --f-geo: "Geologica", "Golos Text", Arial, sans-serif;
+  --f-roboto: "Roboto Flex", "Inter", Arial, sans-serif;
+  --f-halvar: "Halvar Breitschrift", "Unbounded", Arial, sans-serif;  /* файла Halvar нет — замена Unbounded */
+  --f-machina: "Neue Machina", "Unbounded", Arial, sans-serif;
+  --f-nominee: "Nominee", "Golos Text", Arial, sans-serif;
+  --f-nominee2: "Nominee Std", "Nominee", "Golos Text", Arial, sans-serif;  /* в Фигме семейства «Nominee-Bold» и т.п. — другие метрики */
+  --f-onest: "Onest", "Golos Text", Arial, sans-serif;
+  --f-suisse: "Suisse Intl", "Inter", Arial, sans-serif;
+  --f-stem: "Stem", "Golos Text", Arial, sans-serif;
+  --f-mont: "Montserrat", Arial, sans-serif;
+  --f-unb: "Unbounded", Arial, sans-serif;
+}
+.hub { background: #fff; color: #242424; font-family: var(--f-cofo); }
+
+/* ---------- Десктоп ---------- */
+.s { position: relative; height: calc(var(--u) * var(--h0)); overflow: hidden; overflow: clip; contain: paint;
+     background: var(--plate) top center / 100% auto no-repeat; }
+.s .mob { display: none; }
+.t { position: absolute; margin: 0; text-decoration: none;
+     left: calc(var(--u) * var(--x)); top: calc(var(--u) * (var(--y) + var(--fs) * var(--mt, 0)));
+     width: calc(var(--u) * var(--w)); font-size: calc(var(--u) * var(--fs)); }
+.t.nw { white-space: nowrap; }
+.t.ac { text-align: center; } .t.ar { text-align: right; }
+.t.up { text-transform: uppercase; } .t.lo { text-transform: lowercase; }
+.t.ul, .t a { text-decoration: underline; color: inherit; }
+.t ul, .t ol { margin: 0; padding-left: 1.3em; }
+a.t:hover { opacity: .75; }
+.t.btn { height: calc(var(--u) * var(--h)); display: flex; align-items: center; justify-content: center; line-height: 1 !important; }
+.t.hot { height: calc(var(--u) * var(--h)); }
+.t.tocitem:not([href]) { cursor: default; }
+.rect { position: absolute; left: calc(var(--u) * var(--rx)); top: calc(var(--u) * var(--ry));
+        width: calc(var(--u) * var(--rw)); height: calc(var(--u) * var(--rh)); }
+.rect.art { pointer-events: none; }
+.band { display: contents; }
+
+/* ---------- Телефон ---------- */
+@media screen and (max-width: 900px) {
+  .s { height: auto; background: var(--mbg); padding: 36px var(--pad);
+       display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+  .s > * { width: 100%; }
+  .s > .half { width: calc(50% - 7px); }
+  .s > .t, .band > .t { position: static; width: auto; max-width: 100%; white-space: normal;
+       font-size: clamp(14px, calc(var(--fs) * .19px + 10px), 54px); }
+  .s > .t br.v, .band > .t br.v { display: none; }
+  .s.mc > .t, .s.mc .band > .t { color: var(--mcol) !important; }
+  .s > .t.btn { display: inline-flex; width: auto; }
+  .s > .t.hot { display: none; }
+  /* блок-миниатюра: кусок макета, уменьшенный по ширине экрана */
+  .rect { position: relative; left: auto; top: auto; width: 100%; height: auto;
+          aspect-ratio: var(--rw) / var(--rh); container-type: inline-size;
+          background: var(--plate) no-repeat;
+          background-size: calc(1920 / var(--rw) * 100%) auto;
+          background-position: var(--bgx) var(--bgy); border-radius: 6px; }
+  .rect .t { left: calc(var(--x) / var(--rw) * 100%); top: calc(var(--y) / var(--rh) * 100%);
+             width: calc(var(--w) / var(--rw) * 100%); font-size: calc(var(--fs) / var(--rw) * 100cqw); }
+  .rect .t.btn, .rect .t.hot { height: calc(var(--h) / var(--rw) * 100cqw); }
+  .t.ticker { background: #b6ff58; color: #0057ff !important; white-space: nowrap; overflow: hidden;
+              text-overflow: ellipsis; margin: 0 calc(var(--pad) * -1); padding: 8px var(--pad);
+              width: calc(100% + 2 * var(--pad)) !important; max-width: none !important; font-size: 17px !important; }
+  .band { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; width: 100%;
+          padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.25); }
+  .band > .t:first-child { width: 100%; font-size: 17px; }
+  .band > .t:not(:first-child) { font-size: 13px; opacity: .85; }
+  .band > .t:not(:first-child) br.v { display: inline; }
+
+  /* разделы со своей мобильной вёрсткой */
+  .s.hand > :not(.mob) { display: none !important; }
+  .s.hand .mob { display: block; width: 100%; }
+}
+.mob h2 { font-family: var(--f-cofo); font-weight: 400; font-size: 38px; line-height: 1.05; margin: 0 0 18px; }
+.mob .note { font-size: 13px; opacity: .6; margin-top: 12px; }
+.mcard { background: #fff; border: 1px solid #282724; border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; }
+.mcard h3 { margin: 0 0 10px; font-weight: 400; font-size: 20px; }
+.mcard h3 a { color: inherit; }
+.mcard dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 15px; }
+.mcard dt { opacity: .65; } .mcard dd { margin: 0; font-weight: 500; text-align: right; }
+.mcard.cal dl { grid-template-columns: 22px 1fr auto; align-items: center; }
+.mcard.cal img { width: 20px; height: 20px; }
+.mcard .pts { display: flex; flex-wrap: wrap; gap: 6px; }
+.mcard .pts span { border: 1px solid #282724; border-radius: 99px; padding: 4px 10px; font-size: 13px; }
+.mcard .pts b { font-weight: 600; margin-left: 4px; }
+
+/* служебные классы генератора */
+.t.ghost { color: transparent !important; }             /* текст уже нарисован в фоне — оставляем ссылку/выделение */
+.t.pk { text-transform: uppercase; }                     /* CoFo Peshka — шрифт только с заглавными */
+.t.rot { transform: rotate(60deg); transform-origin: 50% 50%; width: auto !important; }
+.t.fitx { transform-origin: 0 0; }
+.t.ac.fitx { transform-origin: 50% 0; } .t.ar.fitx { transform-origin: 100% 0; }
+@media screen and (max-width: 900px) {
+  .s > .t.ghost { color: inherit !important; }
+  .s > .t.tocitem { color: #242424 !important; border-bottom: 1px solid #242424; padding: 6px 0 10px; width: 100%; font-size: 17px; }
+  .s > .t.pk { line-height: 1 !important; }
+  .s > .t.rot { display: none; }
+  .s > .t.fitx { transform: none !important; }
+}
+@media screen and (max-width: 900px) {
+  .s > .t ul, .s > .t ol { padding-left: 1.2em; }
+  .s > .t.deskonly { display: none; }
+}
+
+/* строки «название — процент», отбивки, списки */
+.t .row { display: flex; justify-content: space-between; }
+.t .gap { display: block; height: 1.1em; }
+.t ol, .t ul { padding-left: 1.5em; }
+.t.pk { font-weight: 500; }
+
+/* ---------- бегущие строки ADPASS ---------- */
+.t.ticker { overflow: hidden; text-align: left !important; }
+.t.ticker .tk { display: inline-block; transform: scaleX(var(--tk, 2.3)); transform-origin: 0 50%; }
+.t.ticker .tk-track { display: inline-block; white-space: nowrap; animation: tk 40s linear infinite; }
+.t.ticker .tk-track > span { display: inline-block; padding-right: .3em; }
+@keyframes tk { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .t.ticker .tk-track { animation: none; } }
+@media print { .t.ticker .tk-track { animation: none; } }
+
+/* ---------- мобильная версия: карточки продюсерского центра ---------- */
+.pcard { border-radius: 10px; overflow: hidden; background: #151515; margin-bottom: 14px; color: #fff; }
+.pc-img { position: relative; aspect-ratio: var(--rw) / var(--rh); background: var(--plate) no-repeat;
+          background-size: calc(1920 / var(--rw) * 100%) auto; background-position: var(--bgx) var(--bgy); }
+.pc-img h3 { position: absolute; left: 18px; top: 16px; right: 18px; margin: 0; font-weight: 400; font-size: 26px; line-height: 1.05; }
+.pc-body { padding: 4px 18px 18px; }
+.pc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.pc-tags span { border: 1px solid #fff; border-radius: 99px; padding: 5px 11px; font-size: 13px; }
+.pc-foot { display: flex; align-items: center; justify-content: space-between; }
+.pc-btn { background: #eaeaea; color: #000; border-radius: 99px; padding: 12px 20px; font-size: 15px; font-weight: 500; text-decoration: none; }
+.pc-site img { width: 36px; height: 36px; display: block; }
+
+/* ---------- мобильная версия: общие правки ---------- */
+@media screen and (max-width: 900px) {
+  .s > .t { width: 100% !important; }               /* каждый текст — своей строкой */
+  .s > .t.ar { text-align: left; }
+  .s > .t.btn { width: auto !important; }
+  .band > .t:not(:first-child) { font-size: 14px; }
+  .t.ticker { padding: 0 !important; height: auto; }
+  .t.ticker .tk { --tk: 1.7; font-size: 19px; padding: 8px 0; }
+}
+@media screen and (max-width: 900px) {
+  .s.mc > .t.ghost { color: var(--mcol) !important; }
+  .s#structure > .t.ghost { font-size: 18px; margin-top: 10px; }
+}
+@media screen and (max-width: 900px) { .band > .t.deskonly { display: none; } .band:has(> .t.deskonly:first-child) { display: none; } }
+@media screen and (max-width: 900px) {
+  .s > .t.ticker { width: calc(100% + 2 * var(--pad)) !important; max-width: none !important; margin: 0 calc(var(--pad) * -1) !important; }
+}
+
+/* генератор gen3: отступ между абзацами и колонка процентов */
+.t .ps { display: block; }
+.t .pb { display: block; }
+.t .pc { display: inline-block; min-width: 2.6em; }
+@media screen and (max-width: 900px) { .s > .t .ind { display: none; } }
+/* маркированные списки из Фигмы */
+.t .li { display: block; position: relative; padding-left: 1.15em; }
+.t .li::before { content: "•"; position: absolute; left: .3em; }
+/* вертикальное выравнивание текста в блоке фиксированной высоты (как в Фигме) */
+.t.vc, .t.vb { display: flex; flex-direction: column; height: calc(var(--u) * var(--h)); }
+.t.vc { justify-content: center; } .t.vb { justify-content: flex-end; }
+.t .vi { display: block; }
+@media screen and (max-width: 900px) { .s > .t.vc, .s > .t.vb { display: block; height: auto; }
+  .rect .t.vc, .rect .t.vb { height: calc(var(--h) / var(--rw) * 100cqw); } }
+/* кнопка-стрелка в углу страницы (нарисована в фоне) → на главную */
+.t.home { display: block; height: calc(var(--u) * var(--h)); border-radius: 18%; cursor: pointer; }
+.t.home:hover { background: rgba(255,255,255,.12); }
+@media screen and (max-width: 900px) { .s > .t.home { display: none; } }

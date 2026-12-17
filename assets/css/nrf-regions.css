@@ -1,0 +1,9 @@
+/* НРФ Регионы: правки поверх сгенерированной вёрстки */
+@media screen and (max-width: 900px) {
+  /* треки и форматы — синие «пилюли», как в макете */
+  .s#about > .t[style*="color:#ffffff"] { color: #fff !important; background: #3c3cd2; border-radius: 99px;
+       padding: 7px 14px; width: auto !important; font-size: 14px; }
+  .s#about > .t[style*="color:#ffffff"] br.v { display: none; }
+  .s#about { gap: 8px; }
+  .s#about > .t:not([style*="color:#ffffff"]) { margin-top: 10px; }
+}

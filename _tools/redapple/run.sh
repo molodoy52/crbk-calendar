@@ -1,0 +1,2 @@
+# Red Apple — фрейм 10426:4599 («RED APPLE»). Данные: figma_export.js → texts_raw.json + plate.png
+cd "$(dirname "$0")/.." && OUT=../ TEXTS=$W/texts_raw.json PLATE=$W/plate.png SECTIONS=redapple/s.json COLS=redapple/cols.json IMG=red-apple OUTJSON=$W/sections.json OUTTEXTS=$W/texts.json python3 gen3.py && EXTRA_CSS=assets/css/red-apple.css python3 build_event.py $W/sections.json redapple/s.json ../red-apple.html "Red Apple" && python3 add_home_link.py ../red-apple.html 1746 50 74 74

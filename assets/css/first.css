@@ -1,0 +1,9 @@
+/* FIRST: правки поверх сгенерированной вёрстки */
+@media screen and (max-width: 900px) {
+  /* имена жюри в макете 15px — на телефоне не мельче 11px */
+  .s#jury .rect .t { font-size: max(11px, calc(var(--fs) / var(--rw) * 100cqw)); }
+  /* тёмно-фиолетовый текст с белых плашек на телефоне — белым */
+  /* «партнёров, из них:» — в одну строку */
+  .s#pr .rect .t.ac { white-space: nowrap; font-size: calc(var(--fs) / var(--rw) * 90cqw); }
+  .s#updates > .t[style*="color:#3f2287"] { color: #fff !important; }
+}

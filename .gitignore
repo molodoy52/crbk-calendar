@@ -1,0 +1,13 @@
+# исходники шрифтов (на сайт идут только .woff/.woff2)
+*.otf
+*.ttf
+*.eot
+*licen*
+# служебное
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

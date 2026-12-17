@@ -1,0 +1,2 @@
+# НРФ Регионы — фрейм 1866:22880 («NRF REGION»). Данные: figma_export.js → texts_raw.json + plate.png
+cd "$(dirname "$0")/.." && OUT=../ TEXTS=$W/texts_raw.json PLATE=$W/plate.png SECTIONS=nrfreg/s.json COLS=nrfreg/cols.json IMG=nrf-regions OUTJSON=$W/sections.json OUTTEXTS=$W/texts.json python3 gen3.py && EXTRA_CSS=assets/css/nrf-regions.css python3 build_event.py $W/sections.json nrfreg/s.json ../nrf-regions.html "НРФ Регионы" && python3 add_home_link.py ../nrf-regions.html 1770 59 74 74

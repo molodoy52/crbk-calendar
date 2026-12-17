@@ -1,0 +1,2 @@
+# НПБК. Эффективность — фрейм 8411:17180 («НПБК»). Данные: figma_export.js → texts_raw.json + plate.png
+cd "$(dirname "$0")/.." && OUT=../ TEXTS=$W/texts_raw.json PLATE=$W/plate.png SECTIONS=npbk/s.json COLS=npbk/cols.json IMG=npbk OUTJSON=$W/sections.json OUTTEXTS=$W/texts.json SLACK=1.0 python3 gen3.py && EXTRA_CSS=assets/css/npbk.css python3 build_event.py $W/sections.json npbk/s.json ../npbk.html "НПБК. Эффективность" && python3 add_home_link.py ../npbk.html 1755 172 74 74

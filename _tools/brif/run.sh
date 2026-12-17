@@ -1,0 +1,2 @@
+# БРИФ — фрейм 6198:4447 («БРИФ»). Данные: figma_export.js → texts_raw.json + plate.png
+cd "$(dirname "$0")/.." && OUT=../ TEXTS=$W/texts_raw.json PLATE=$W/plate.png SECTIONS=brif/s.json COLS=brif/cols.json IMG=brif OUTJSON=$W/sections.json OUTTEXTS=$W/texts.json SLACK=1.0 python3 gen3.py && EXTRA_CSS=assets/css/brif.css python3 build_event.py $W/sections.json brif/s.json ../brif.html "БРИФ" && python3 add_home_link.py ../brif.html 1796 49 74 74

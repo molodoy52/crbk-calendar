@@ -1,0 +1,4 @@
+/* НПБК: правки поверх сгенерированной вёрстки */
+@media screen and (max-width: 900px) {
+  .s#ratings .rect .t { white-space: nowrap; }
+}

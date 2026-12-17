@@ -1,0 +1,12 @@
+/* Перспектум: правки поверх сгенерированной вёрстки */
+@media screen and (max-width: 900px) {
+  /* цифры 1–4 стоят на оранжевых квадратах фона — на телефоне рисуем квадрат сами */
+  .s#about > .t[style*="rotate"] { display: inline-block; width: auto !important; min-width: 1.2em; text-align: center;
+    background: #f15f22; padding: .05em .25em; margin: .6em 0 .2em; }
+  /* рейтинг: балл и сегмент в одну строку */
+  .s#rating .band { flex-wrap: nowrap; }
+  .s#rating .band > .t { width: auto !important; flex: 1 1 auto; }
+  .s#rating .band > .t:first-child { flex: 0 0 3.2em; }
+  /* этапы: подписи по левому краю */
+  .s#stages > .t { text-align: left; }
+}

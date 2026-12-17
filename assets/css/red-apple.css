@@ -1,0 +1,9 @@
+/* Red Apple: правки поверх сгенерированной вёрстки */
+@media screen and (max-width: 900px) {
+  .s#pr .rect .t { white-space: nowrap; }
+  /* конкурсные направления: белая плашка-подпись перед описанием */
+  .s#directions > .t[style*="color:#000000"] { background: #fff; border-radius: 6px; padding: 4px 12px; width: auto !important;
+       margin-top: 12px; font-size: 15px; text-align: left; }
+  .s#directions > .t[style*="color:#000000"] br.v { display: none; }
+  .s#mentions > a.t { border: 1px solid #242424; border-radius: 99px; padding: 6px 14px; width: auto !important; font-size: 15px; }
+}

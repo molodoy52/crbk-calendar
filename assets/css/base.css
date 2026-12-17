@@ -1,0 +1,71 @@
+/* =========================================================
+   Календарь ЦРБК — общая база
+   Десктоп масштабируется пропорционально макету 1920px:
+   1u = 1px макета Figma при ширине окна 1920px.
+   ========================================================= */
+
+/* Фирменные шрифты (файлы в /fonts) */
+@font-face {
+  font-family: "ONY FORM adcr";
+  src: url("../../fonts/ONY_Form_adcr-Regular.woff2") format("woff2"),
+       url("../../fonts/ONY_Form_adcr-Regular.woff") format("woff");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+/* CoFo Sans для главной ЦРБК — подключить, когда будут файлы:
+@font-face { font-family: "CoFo Sans"; src: url("../../fonts/CoFoSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "CoFo Sans"; src: url("../../fonts/CoFoSans-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+*/
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; container-type: inline-size; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+
+:root {
+  --u: calc(100cqw / 1920);     /* единица макета: ширина страницы без полосы прокрутки */
+  --pad: calc(var(--u) * 60);   /* боковой отступ макета */
+}
+
+@media screen and (max-width: 900px) {
+  :root { --u: 0.5px; --pad: 20px; }
+  .toolbar { right: 10px; bottom: 10px; }
+  .toolbar a, .toolbar button { font-size: 12px; padding: 9px 12px; }
+}
+
+.wrap { padding-left: var(--pad); padding-right: var(--pad); }
+
+/* Плавающая панель: назад + PDF */
+.toolbar {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50;
+  display: flex; gap: 8px;
+}
+.toolbar a, .toolbar button {
+  font: 500 14px/1 system-ui, sans-serif;
+  padding: 12px 16px; border-radius: 999px; border: 0; cursor: pointer;
+  background: #111; color: #fff; text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25);
+}
+.toolbar button { background: #fff; color: #111; }
+
+/* Заглушка под фото, пока нет исходников */
+.ph {
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 12px, transparent 12px 24px),
+    linear-gradient(160deg, #3a3a3a, #1b1b1b);
+  position: relative;
+}
+.ph::after {
+  content: attr(data-ph);
+  position: absolute; left: 12px; bottom: 10px;
+  font: 12px/1.2 system-ui, sans-serif; color: rgba(255,255,255,.45);
+}
+
+/* ---------- Печать / PDF: страница = слайд 1920×1080 ---------- */
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  :root { --u: 1px; --pad: 60px; }
+  html, body { width: 1920px; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar { display: none !important; }
+  .page { break-after: page; break-inside: avoid; }
+}

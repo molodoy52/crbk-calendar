@@ -1,0 +1,2 @@
+# МИКС Россия — фрейм 1866:20406 («MIXX RUSSIA»). Данные: figma_export.js → texts_raw.json + plate.png
+cd "$(dirname "$0")/.." && OUT=../ TEXTS=$W/texts_raw.json PLATE=$W/plate.png SECTIONS=mixx/s.json COLS=mixx/cols.json IMG=mixx OUTJSON=$W/sections.json OUTTEXTS=$W/texts.json SLACK=1.0 python3 gen3.py && EXTRA_CSS=assets/css/mixx.css python3 build_event.py $W/sections.json mixx/s.json ../mixx.html "МИКС Россия" && python3 add_home_link.py ../mixx.html 1796 50 74 74

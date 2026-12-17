@@ -1,0 +1,23 @@
+# Вариант: выгрузка на свой сервер (VPS) по SSH через rsync.
+# Скопировать в .github/workflows/deploy-ssh.yml и добавить секреты:
+#   SSH_HOST, SSH_USER, SSH_KEY (приватный ключ, публичный — в ~/.ssh/authorized_keys на сервере),
+#   SSH_DIR — папка сайта на сервере (например /var/www/crbk/)
+name: Deploy via SSH
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: rsync
+        env:
+          KEY: ${{ secrets.SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh && echo "$KEY" > ~/.ssh/id && chmod 600 ~/.ssh/id
+          ssh-keyscan -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+          rsync -az --delete -e "ssh -i ~/.ssh/id" \
+            --exclude '.git*' --exclude '_tools' --exclude 'docs' --exclude '*.md' \
+            ./ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.SSH_DIR }}"
